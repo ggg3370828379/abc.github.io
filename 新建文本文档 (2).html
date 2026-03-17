@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>IronCore 健身 | 官方健身房</title>
+    <!-- 使用 Google Font 无衬线字体，更现代 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 5 图标库 (免费版本) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* 全局重置与变量 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #f97316;        /* 活力橙 */
+            --primary-dark: #ea580c;
+            --dark: #0c0f15;           /* 深色背景 */
+            --darker: #07090e;
+            --light: #f8fafc;
+            --gray: #e2e8f0;
+            --text-dark: #1e293b;
+            --text-light: #f1f5f9;
+            --shadow: 0 10px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.02);
+            --border-radius: 1rem;
+            --section-padding: 5rem 1.5rem;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* 平滑滚动 + 锚点偏移 (为固定导航预留空间, 这里导航不固定但还是给个偏移更舒服) */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        section {
+            scroll-margin-top: 90px; /* 与导航栏高度匹配，避免遮挡标题 */
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* 导航栏 */
+        .navbar {
+            background-color: var(--dark);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+
+        .navbar .container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .logo i {
+            color: var(--primary);
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.2rem;
+            list-style: none;
+        }
+
+        .nav-links li a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.6rem 1.2rem;
+            border-radius: 40px;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+
+        .nav-links li a:hover {
+            background-color: rgba(255,255,255,0.1);
+            color: var(--primary);
+        }
+
+        /* 按钮样式 */
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            font-weight: 600;
+            padding: 0.8rem 2rem;
+            border-radius: 40px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 1rem;
+            border: 2px solid transparent;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: scale(1.02);
+        }
+
+        /* Hero 区域 */
+        .hero {
+            background: linear-gradient(135deg, #0b0e14 0%, #1a1f2c 100%);
+            color: white;
+            padding: 6rem 1.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: "💪";
+            font-size: 20vw;
+            position: absolute;
+            bottom: -5vw;
+            right: -2vw;
+            opacity: 0.03;
+            transform: rotate(-10deg);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.8rem, 8vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+
+        .hero .highlight {
+            color: var(--primary);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* 通用 section 样式 */
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #64748b;
+            max-width: 600px;
+            margin: 0 auto 3.5rem auto;
+            font-size: 1.1rem;
+        }
+
+        /* 卡片网格 */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 2rem 1.5rem;
+            box-shadow: var(--shadow);
+            transition: 0.2s;
+            text-align: center;
+            border: 1px solid rgba(0,0,0,0.02);
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 30px -10px rgba(249,115,22,0.2);
+        }
+
+        .card-icon {
+            background-color: rgba(249,115,22,0.1);
+            color: var(--primary);
+            width: 80px;
+            height: 80px;
+            line-height: 80px;
+            font-size: 2.5rem;
+            border-radius: 60px;
+            margin: 0 auto 1.5rem auto;
+            text-align: center;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .card p {
+            color: #475569;
+        }
+
+        /* 教练卡片 (特殊) */
+        .trainer-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: 0.2s;
+        }
+
+        .trainer-card:hover {
+            transform: scale(1.02);
+        }
+
+        .trainer-img {
+            background: #cbd5e1;
+            height: 260px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #334155;
+            font-size: 6rem;
+            background: linear-gradient(145deg, #e2e8f0, #f1f5f9);
+        }
+
+        .trainer-info {
+            padding: 1.8rem 1.5rem 2rem;
+            text-align: center;
+        }
+
+        .trainer-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .trainer-info .role {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .trainer-info p {
+            color: #475569;
+            margin-bottom: 1.2rem;
+            font-size: 0.95rem;
+        }
+
+        .social-links a {
+            color: #64748b;
+            margin: 0 0.5rem;
+            font-size: 1.2rem;
+            transition: 0.2s;
+        }
+
+        .social-links a:hover {
+            color: var(--primary);
+        }
+
+        /* 价格卡片 */
+        .pricing-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 2.5rem 1.8rem;
+            box-shadow: var(--shadow);
+            text-align: center;
+            position: relative;
+            border: 2px solid transparent;
+            transition: 0.2s;
+        }
+
+        .pricing-card.popular {
+            border-color: var(--primary);
+            transform: scale(1.02);
+        }
+
+        .popular-badge {
+            background: var(--primary);
+            color: white;
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 0.3rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: 700;
+            margin: 1rem 0;
+        }
+
+        .price span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #64748b;
+        }
+
+        .pricing-card ul {
+            list-style: none;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .pricing-card li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--gray);
+        }
+
+        .pricing-card li i {
+            color: var(--primary);
+            margin-right: 0.5rem;
+            width: 1.2rem;
+        }
+
+        /* 联系区域 */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 1.8rem 0;
+        }
+
+        .contact-detail i {
+            background: var(--primary);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .social-media {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+        }
+
+        .social-media a {
+            color: var(--dark);
+            font-size: 1.8rem;
+            transition: 0.2s;
+        }
+
+        .social-media a:hover {
+            color: var(--primary);
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            border: 1px solid var(--gray);
+            border-radius: 30px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+
+        .form-group textarea {
+            border-radius: 20px;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(249,115,22,0.2);
+        }
+
+        /* 页脚 */
+        .footer {
+            background: var(--dark);
+            color: #94a3b8;
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        /* 响应式细节 */
+        @media (max-width: 768px) {
+            .navbar .container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .nav-links {
+                justify-content: center;
+            }
+            .nav-links li a {
+                padding: 0.5rem 1rem;
+            }
+            .hero h1 {
+                font-size: 3rem;
+            }
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .pricing-card.popular {
+                transform: scale(1);
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-links li a {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.9rem;
+            }
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        /* 占位图片/图标处理 */
+        .no-image {
+            background: #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+    <!-- 固定导航栏 -->
+    <header class="navbar">
+        <div class="container">
+            <a href="#home" class="logo">
+                <i class="fas fa-dumbbell"></i> IronCore
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">首页</a></li>
+                <li><a href="#classes">课程</a></li>
+                <li><a href="#trainers">教练</a></li>
+                <li><a href="#pricing">价格</a></li>
+                <li><a href="#contact">联系</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero 首页区域 (id="home") -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>塑造更强<span class="highlight">·</span>更好的你</h1>
+                <p>专业指导 · 顶级器械 · 活力社区</p>
+                <div class="hero-buttons">
+                    <a href="#pricing" class="btn">会籍方案</a>
+                    <a href="#contact" class="btn btn-outline">免费体验</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 课程介绍 classes -->
+        <section id="classes" style="padding: var(--section-padding);">
+            <div class="container">
+                <h2 class="section-title">热门课程</h2>
+                <p class="section-subtitle">无论减脂、增肌还是提升体能，我们为你设计了最有效的课程</p>
+                <div class="grid-3">
+                    <div class="card">
+                        <div class="card-icon"><i class="fas fa-user-friends"></i></div>
+                        <h3>一对一私教</h3>
+                        <p>国家级认证教练量身定制计划，动作精准指导，效果翻倍。</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon"><i class="fas fa-users"></i></div>
+                        <h3>团体燃脂</h3>
+                        <p>动感单车、搏击操、HIIT，和小伙伴一起互相激励，快乐暴汗。</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon"><i class="fas fa-heartbeat"></i></div>
+                        <h3>瑜伽·普拉提</h3>
+                        <p>舒缓压力，提升柔韧性与核心力量，身心平衡。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 教练团队 trainers -->
+        <section id="trainers" style="padding: var(--section-padding); background: #f8fafc;">
+            <div class="container">
+                <h2 class="section-title">精英教练</h2>
+                <p class="section-subtitle">冠军级团队，助你突破极限</p>
+                <div class="grid-3">
+                    <!-- 教练1 使用图标代替照片 -->
+                    <div class="trainer-card">
+                        <div class="trainer-img">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="trainer-info">
+                            <h3>陈克</h3>
+                            <div class="role">力量&体能总教练</div>
+                            <p>前省队举重教练，15年执教经验，帮助你安全冲击大重量。</p>
+                            <div class="social-links">
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-weibo"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="trainer-card">
+                        <div class="trainer-img">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="trainer-info">
+                            <h3>李心怡</h3>
+                            <div class="role">瑜伽/普拉提导师</div>
+                            <p>全美瑜伽联盟RYT500小时认证，擅长康复与体态调整。</p>
+                            <div class="social-links">
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-weibo"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="trainer-card">
+                        <div class="trainer-img">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="trainer-info">
+                            <h3>迈克·周</h3>
+                            <div class="role">功能性训练专家</div>
+                            <p>NSCA-CPT认证，擅长体能突破和运动表现提升。</p>
+                            <div class="social-links">
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-weibo"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 价格方案 pricing -->
+        <section id="pricing" style="padding: var(--section-padding);">
+            <div class="container">
+                <h2 class="section-title">会籍价格</h2>
+                <p class="section-subtitle">透明无隐藏，选择最适合你的方式</p>
+                <div class="grid-3">
+                    <div class="pricing-card">
+                        <h3>基础卡</h3>
+                        <div class="price">¥299 <span>/月</span></div>
+                        <ul>
+                            <li><i class="fas fa-check"></i> 器械区自由训练</li>
+                            <li><i class="fas fa-check"></i> 更衣淋浴</li>
+                            <li><i class="fas fa-check"></i> 团体课程（部分）</li>
+                            <li><i class="fas fa-check"></i> 免费体测1次/月</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-outline" style="width:100%;">立即预约</a>
+                    </div>
+                    <div class="pricing-card popular">
+                        <div class="popular-badge">🔥 最受欢迎</div>
+                        <h3>标准卡</h3>
+                        <div class="price">¥499 <span>/月</span></div>
+                        <ul>
+                            <li><i class="fas fa-check"></i> 包含基础卡所有</li>
+                            <li><i class="fas fa-check"></i> 所有团体课程无限</li>
+                            <li><i class="fas fa-check"></i> 每月2节私教课</li>
+                            <li><i class="fas fa-check"></i> 营养餐指导</li>
+                        </ul>
+                        <a href="#contact" class="btn" style="width:100%;">立即预约</a>
+                    </div>
+                    <div class="pricing-card">
+                        <h3>年卡</h3>
+                        <div class="price">¥3999 <span>/年</span></div>
+                        <ul>
+                            <li><i class="fas fa-check"></i> 标准卡全部权益</li>
+                            <li><i class="fas fa-check"></i> 24节私教课</li>
+                            <li><i class="fas fa-check"></i> 运动康复评估</li>
+                            <li><i class="fas fa-check"></i> 专属储物柜</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-outline" style="width:100%;">立即预约</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 联系方式 contact -->
+        <section id="contact" style="padding: var(--section-padding); background: #f8fafc;">
+            <div class="container">
+                <h2 class="section-title">联系我们</h2>
+                <p class="section-subtitle">有任何疑问？来体验或直接留言，我们会在24小时内回复</p>
+                <div class="contact-grid">
+                    <!-- 左边信息 -->
+                    <div class="contact-info">
+                        <h3>IronCore 健身</h3>
+                        <p style="color:#475569;">杭州市滨江区科技路188号 芯动大厦2F</p>
+                        <div class="contact-detail">
+                            <i class="fas fa-phone-alt"></i>
+                            <span>0571-8765 4321</span>
+                        </div>
+                        <div class="contact-detail">
+                            <i class="fas fa-envelope"></i>
+                            <span>info@ironcore.fit</span>
+                        </div>
+                        <div class="contact-detail">
+                            <i class="fas fa-clock"></i>
+                            <span>周一至周日 6:00 - 23:00</span>
+                        </div>
+                        <div class="social-media">
+                            <a href="#" aria-label="微信"><i class="fab fa-weixin"></i></a>
+                            <a href="#" aria-label="微博"><i class="fab fa-weibo"></i></a>
+                            <a href="#" aria-label="小红书"><i class="fab fa-xiaohongshu"></i></a>
+                            <a href="#" aria-label="抖音"><i class="fab fa-tiktok"></i></a>
+                        </div>
+                    </div>
+                    <!-- 右边表单 (简单演示，无后端) -->
+                    <form class="contact-form" id="demoForm">
+                        <div class="form-group">
+                            <input type="text" placeholder="您的姓名" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="电子邮箱" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea rows="4" placeholder="留言… 例如想预约体验或咨询课程"></textarea>
+                        </div>
+                        <button type="submit" class="btn" style="border-radius:40px; width:100%;">发送消息 (演示)</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2025 IronCore 健身. 本网站仅为演示官网，无商业用途。 | 打造坚韧，雕刻自我。</p>
+        </div>
+    </footer>
+
+    <!-- 极简交互脚本 (表单提示) -->
+    <script>
+        (function() {
+            const form = document.getElementById('demoForm');
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();  // 阻止真正的提交
+                    alert('📬 感谢留言！(演示模式) 我们的工作人员会尽快联系您。');
+                    form.reset(); // 可选清空
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
